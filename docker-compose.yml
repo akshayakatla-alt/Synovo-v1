@@ -1,0 +1,27 @@
+services:
+  synovo:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - ${ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/server/data/synovo.db
+      RESUME_DIR: /app/server/data/resumes
+      BACKUP_DIR: /app/server/data/backups
+    volumes:
+      - synovo_data:/app/server/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:5000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  synovo_data:

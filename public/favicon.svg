@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="synovo" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D4FF"/>
+      <stop offset="1" stop-color="#3455FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#05070d"/>
+  <path d="M32 10 52 22 32 34 12 22Z" fill="url(#synovo)"/>
+  <path d="M12 29 32 41 52 29 52 41 32 53 12 41Z" fill="url(#synovo)"/>
+</svg>
